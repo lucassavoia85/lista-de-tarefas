@@ -6,13 +6,13 @@ describe("HomePage", () => {
     render(<HomePage />);
 
     expect(
-      screen.getByRole("heading", { name: "Minhas Tarefas" })
+      screen.getByRole("heading", { name: "Minhas Tarefas" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByPlaceholderText("Digite nova tarefa...")
+      screen.getByPlaceholderText("Digite nova tarefa..."),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Adicionar" })
+      screen.getByRole("button", { name: "Adicionar" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Total:/)).toBeInTheDocument();
   });
@@ -30,8 +30,6 @@ describe("HomePage", () => {
     fireEvent.click(botao);
 
     expect(screen.getByText("Revisar Jest e RTL")).toBeInTheDocument();
-    expect(
-      screen.getByText(`Total: ${numeroAntes + 1}`)
-    ).toBeInTheDocument();
+    expect(screen.getByText(`Total: ${numeroAntes + 1}`)).toBeInTheDocument();
   });
 });

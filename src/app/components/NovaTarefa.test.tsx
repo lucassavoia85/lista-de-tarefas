@@ -1,44 +1,42 @@
-import { render, screen,fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { NovaTarefa } from "./NovaTarefa";
 
 describe("NovaTarefa", () => {
-    it("Deve o texto e o botão Adicionar", () => {
-        render(<NovaTarefa AdiconarTarefa={jest.fn()}/>);
+  it("Deve o texto e o botão Adicionar", () => {
+    render(<NovaTarefa AdiconarTarefa={jest.fn()} />);
 
-        const input = screen.getByPlaceholderText("Digite nova tarefa...");
-        const botao = screen.getByRole("button", { name: "Adicionar"});
-        
-        expect(input).toBeInTheDocument();
-        expect(botao).toBeInTheDocument();
-    });
+    const input = screen.getByPlaceholderText("Digite nova tarefa...");
+    const botao = screen.getByRole("button", { name: "Adicionar" });
 
-    it("deve chamar AdicionarTarefa com texto limpo e limpar o input ao enviar", () => 
-        {
-        const mockAdicionar = jest.fn();
-        render (<NovaTarefa AdiconarTarefa={mockAdicionar} />);
+    expect(input).toBeInTheDocument();
+    expect(botao).toBeInTheDocument();
+  });
 
-        const input = screen.getByPlaceholderText("Digite nova tarefa...");
-        const botao = screen.getByRole("button", {name: "Adicionar" });
+  it("deve chamar AdicionarTarefa com texto limpo e limpar o input ao enviar", () => {
+    const mockAdicionar = jest.fn();
+    render(<NovaTarefa AdiconarTarefa={mockAdicionar} />);
 
-        fireEvent.change(input, {target: {value:" Estudar testes " } });
-        fireEvent.click(botao);
+    const input = screen.getByPlaceholderText("Digite nova tarefa...");
+    const botao = screen.getByRole("button", { name: "Adicionar" });
 
-        expect(mockAdicionar).toHaveBeenCalledTimes(1);
-        expect(mockAdicionar).toHaveBeenCalledWith("Estudar testes");
-        expect(input).toHaveValue("")
-    });
+    fireEvent.change(input, { target: { value: " Estudar testes " } });
+    fireEvent.click(botao);
 
-    it("não deve chamar AdicionarTarefa quando o campo estiver vazio ou com espaços", () =>
-    {
-        const mockAdicionar = jest.fn();
-        render(<NovaTarefa AdiconarTarefa={mockAdicionar} />);
+    expect(mockAdicionar).toHaveBeenCalledTimes(1);
+    expect(mockAdicionar).toHaveBeenCalledWith("Estudar testes");
+    expect(input).toHaveValue("");
+  });
 
-        const input = screen.getByPlaceholderText("Digite nova tarefa...");
-        const botao = screen.getByRole("button", {name: "Adicionar" });
+  it("não deve chamar AdicionarTarefa quando o campo estiver vazio ou com espaços", () => {
+    const mockAdicionar = jest.fn();
+    render(<NovaTarefa AdiconarTarefa={mockAdicionar} />);
 
-        fireEvent.change(input, {target: {value:" Estudar testes " } });
-        fireEvent.click(botao);
+    const input = screen.getByPlaceholderText("Digite nova tarefa...");
+    const botao = screen.getByRole("button", { name: "Adicionar" });
 
-        expect(mockAdicionar).toHaveBeenCalled();
-    });
-})
+    fireEvent.change(input, { target: { value: " " } });
+    fireEvent.click(botao);
+
+    expect(mockAdicionar).not.toHaveBeenCalled();
+  });
+});

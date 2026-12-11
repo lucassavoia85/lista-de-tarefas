@@ -1,8 +1,7 @@
-import type { Task }  from "@/app/types/task"
+import type { Task } from "@/app/types/task";
 
-export function useContadorDeTarefas (task: Task[]) {
-    return{
-total:task.length,
-    };
-   
+export function useContadorDeTarefas(task: Task[]) {
+  return {
+    total: task.length,
+  };
 }

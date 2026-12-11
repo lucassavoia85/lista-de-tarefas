@@ -1,5 +1,5 @@
 export interface Task {
-    id: string;
-    title:string;
-    complement:boolean;
+  id: string;
+  title: string;
+  complement: boolean;
 }
