@@ -1,7 +1,5 @@
-import type { Task } from "@/app/types/task";
 import { GerenciadordeTarefas } from "./components/GerenciadordeTarefas";
-
-const tarefasIniciais: Task[] = [];
+import { tarefasIniciais } from "./types/tarefasInicias";
 
 export default function HomePage() {
   return (

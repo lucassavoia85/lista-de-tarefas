@@ -1,6 +1,6 @@
 # Lista de Tarefas (Next.js 15 + TypeScript + Jest)
 
-Aplicação de gerenciamento de tarefas desenvolvida com **Next.js 15 (App Router)**, **React**, **TypeScript** e **Tailwind CSS**, com testes unitários e de integração utilizando **Jest** e **React Testing Library**.
+Aplicação de gerenciamento de tarefas desenvolvida com Next.js 15 (App Router), React, TypeScript e Tailwind CSS, com testes unitários e de integração utilizando Jest e React Testing Library.
 
 ## Funcionalidades
 
@@ -18,6 +18,8 @@ src/
     │   ├── GerenciadordeTarefas.tsx
     │   ├── NovaTarefa.tsx
     │   └── NovaTarefa.test.tsx
+    ├── data/
+    │   └── tarefasIniciais.ts
     ├── hooks/
     │   ├── useContadorDeTarefas.ts
     │   └── useContadorDeTarefas.test.ts
@@ -25,26 +27,32 @@ src/
     │   └── task.ts
     ├── page.tsx
     └── page.test.tsx
+```
 
+## Como Instalar e Executar
 
+Instale as dependências:
 
+```bash
+npm install
+```
 
-    ## Como Instalar e Executar
+Inicie o servidor de desenvolvimento:
 
-    Instale as dependências:
+```bash
+npm run dev
+```
 
-    npm install
+Acesse `http://localhost:3000` no navegador.
 
-    Inicie o servidor de desenvolvimento:
+Execute os testes:
 
-    npm run dev
+```bash
+npm test
+```
 
-    Acesse http://localhost:3000 no navegador.
+Gere o build de produção:
 
-    Execute os testes:
-
-    npm test
-
-    Gere o build de produção:
-
-    npm run build
+```bash
+npm run build
+```

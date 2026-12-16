@@ -15,6 +15,11 @@ describe("HomePage", () => {
       screen.getByRole("button", { name: "Adicionar" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Total:/)).toBeInTheDocument();
+
+
+    expect(screen.getByText("Estudar Next.js")).toBeInTheDocument();
+    expect(screen.getByText("Escrever testes")).toBeInTheDocument();
+     expect(screen.getByText("Total:2")).toBeInTheDocument();
   });
 
   it("deve adicionar uma nova tarefa na lista e atualizar o contador", () => {
