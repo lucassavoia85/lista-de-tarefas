@@ -30,7 +30,7 @@ src/
 ```
 ## CI/CD e Deploy
 
-Este projeto conta com uma pipeline de integração e entrega contínua (CI/CD) configurada com **GitHub Actions** no arquivo `.github/workflows/main.yml`, disparada em `push` e `pull_request` na branch `master`.
+Este projeto conta com uma pipeline de integração e entrega contínua (CI/CD) configurada com **GitHub Actions** no arquivo `.github/workflows/master.yml`, disparada em `push` e `pull_request` na branch `master`.
 
 O fluxo executa duas etapas:
 
