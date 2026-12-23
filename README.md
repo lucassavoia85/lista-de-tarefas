@@ -28,7 +28,17 @@ src/
     ├── page.tsx
     └── page.test.tsx
 ```
+## CI/CD e Deploy
 
+Este projeto conta com uma pipeline de integração e entrega contínua (CI/CD) configurada com **GitHub Actions** no arquivo `.github/workflows/main.yml`, disparada em `push` e `pull_request` na branch `master`.
+
+O fluxo executa duas etapas:
+
+- **CI (`ci`):** instala as dependências (`npm ci`), valida o código com ESLint (`npm run lint`), roda os testes com Jest (`npm test -- --runInBand`) e gera o build de produção (`npm run build`).
+- **Deploy (`deploy`):** quando o job de CI é aprovado em um `push` na `master`, publica automaticamente a aplicação na **Vercel** utilizando os secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`.
+### Aplicação em produção
+
+[https://lista-de-tarefas-rho-rosy.vercel.app](https://lista-de-tarefas-rho-rosy.vercel.app)
 ## Como Instalar e Executar
 
 Instale as dependências:
